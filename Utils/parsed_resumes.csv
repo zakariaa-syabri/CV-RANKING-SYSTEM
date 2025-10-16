@@ -1,0 +1,48 @@
+filename,objective,work_experience,accomplishments,education,skills,exp1,expdur1,exp2,expdur2
+resume11.pdf,"Senior Web Developer specializing in front end development. Experienced with all stages of the
+development cycle for dynamic web projects. Well-versed in numerous programming languages including
+HTML5, PHP OOP, JavaScript, CSS, MySQL. Strong background in project management and customer
+relations.","Web Developer - 09/2015 to 05/2019
+Luna Web Design, New York
+• Cooperate with designers to create clean interfaces and simple, intuitive interactions and
+experiences.
+• Develop project concepts and maintain optimal workflow.
+• Work with senior developer to manage large, complex design projects for corporate clients.
+• Complete detailed programming and development tasks for front end public and internal websites
+as well as challenging back-end server code.
+• Carry out quality assurance tests to discover errors and optimize usability.
+Software Engineer – 06/2019 to 12/2023
+Tech Innovate Solutions, San Francisco
+• Collaborated with UX designers to develop user-friendly and visually appealing interfaces.
+• Designed and maintained scalable, high-performance web applications.
+• Assisted senior engineers in managing and optimizing enterprise-level projects.
+• Implemented and tested complex backend logic to support dynamic web features.
+• Conducted thorough debugging and performance tuning to enhance system efficiency.","Resume Normalizer:
+Main Mission: Development of a web interface using Streamlit for resume normalization, adapting them to
+academic and professional formats.
+-Streamlit, OCR, NLP, LLMs, Prompt Engineering.
+GreenEye:
+Main Mission: Development of an intelligent system for early detection of forest fires by integrating
+artificial intelligence into an autonomous drone.
+-Data preprocessing (Data augmentation, etc.), Real-Time Object Detection (YOLO), Fine-tuning.
+Smart Farm:
+Main Mission: Develop an AI-powered smart farming system for crop recommendations, fertilizer
+suggestions, disease prediction, and a chatbot for farmer assistance.
+-Data preprocessing, Machine Learning (crop recommendation, fertilizer suggestion), deep learning
+(disease prediction), Chatbot development using RAG, Model optimization and fine-tuning.","• Bachelor of Science: Computer Information Systems - 2014
+• Columbia University, NY","• PHP Framework (certificate): Zend, CodeIgniter, Symfony.
+• Programming Languages: JavaScript, HTML5, PHP OOP, CSS, SQL, MySQL.","Web Developer - 09/2015 to 05/2019
+Luna Web Design, New York
+• Cooperate with designers to create clean interfaces and simple, intuitive interactions and
+experiences.
+• Develop project concepts and maintain optimal workflow.
+• Work with senior developer to manage large, complex design projects for corporate clients.
+• Complete detailed programming and development tasks for front end public and internal websites
+as well as challenging back-end server code.
+• Carry out quality assurance tests to discover errors and optimize usability.",45,"Software Engineer – 06/2019 to 12/2023
+Tech Innovate Solutions, San Francisco
+• Collaborated with UX designers to develop user-friendly and visually appealing interfaces.
+• Designed and maintained scalable, high-performance web applications.
+• Assisted senior engineers in managing and optimizing enterprise-level projects.
+• Implemented and tested complex backend logic to support dynamic web features.
+• Conducted thorough debugging and performance tuning to enhance system efficiency.",55

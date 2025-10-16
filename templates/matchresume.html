@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Matcher</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        .card {
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .card-header {
+            background-color: #007bff;
+            color: white;
+            border-radius: 10px 10px 0 0;
+            padding: 10px 20px;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .example-section {
+            margin-top: 30px;
+        }
+        .results-section {
+            margin-top: 30px;
+        }
+        .table {
+            background-color: #fff;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="card-header text-center">
+                <h2>Job Description and Resume Matcher</h2>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('matchresume') }}" enctype="multipart/form-data">
+                    <!-- Overview of Job Description -->
+                    <div class="form-group">
+                        <label for="job_overview">Overview of Job Description:</label>
+                        <textarea class="form-control" id="job_overview" name="job_overview" rows="3" required placeholder="Enter a brief overview of the job..."></textarea>
+                    </div>
+                    <!-- Tasks of Candidate -->
+                    <div class="form-group">
+                        <label for="candidate_tasks">Tasks of Candidate:</label>
+                        <textarea class="form-control" id="candidate_tasks" name="candidate_tasks" rows="3" required placeholder="List the tasks the candidate will perform..."></textarea>
+                    </div>
+                    <!-- Required Skills and Qualifications -->
+                    <div class="form-group">
+                        <label for="skills_qualifications">Required Skills and Qualifications:</label>
+                        <textarea class="form-control" id="skills_qualifications" name="skills_qualifications" rows="3" required placeholder="Specify required skills and qualifications..."></textarea>
+                    </div>
+                    <!-- Resume Upload -->
+                    <div class="form-group">
+                        <label for="resumes">Upload Resumes:</label>
+                        <p>Please Upload Resumes (More than 5 recommended)</p>
+                        <input type="file" class="form-control-file" id="resumes" name="resumes" multiple required accept=".pdf,.docx">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Match Resumes</button>
+                </form>
+
+                <!-- Example Job Description Template -->
+                <div class="example-section">
+                    <h4>Example Job Description Template</h4>
+                    <p>Click below to see an example of how to fill out the job description sections:</p>
+                    <button class="btn btn-info" type="button" data-toggle="collapse" data-target="#exampleCollapse" aria-expanded="false" aria-controls="exampleCollapse">
+                        Show Example
+                    </button>
+                    <div class="collapse" id="exampleCollapse">
+                        <div class="card card-body mt-3">
+                            <h5>Job Description: Template</h5>
+                            <p>We’re seeking a talented artificial intelligence specialist to join our team at [Company X].</p>
+                            <p>As an AI specialist, you will develop and implement AI models and algorithms to address complex business challenges. You will also design, implement, and optimise AI systems to solve existing problems and enhance our business operations. The ideal candidate is a skilled and innovative professional passionate about artificial intelligence and machine learning.</p>
+                            <p>If you excel in developing AI solutions and driving technological advancements, we invite you to apply for the role. We offer competitive compensation, a dynamic work environment, and ample opportunities for professional growth.</p>
+                            
+                            <h6><b>Overview of Job Description:</b></h6>
+                            <p>Designing, developing, and implementing AI models and algorithms to address business challenges and improve processes. Collaborating with cross-functional teams of data scientists, software developers, and business stakeholders to understand requirements and translate them into AI solutions. Optimising and fine-tuning existing AI models to enhance their accuracy, efficiency, and performance. Deploying AI solutions into production environments and ensuring their integration with existing systems. Monitoring and evaluating the performance of AI systems, making adjustments as necessary to improve outcomes. Providing technical expertise and guidance on AI-related projects and initiatives.</p>
+                            
+                            <h6><b>Tasks of Candidate:</b></h6>
+                            <ul>
+                                <li>Analyse large datasets to extract meaningful insights and patterns that can inform AI model development.</li>
+                                <li>Develop and implement machine learning algorithms, neural networks, and other AI techniques.</li>
+                                <li>Train and validate AI models using diverse datasets to ensure robustness and generalizability.</li>
+                                <li>Collaborate with data engineers to preprocess and clean data for AI models.</li>
+                                <li>Create and maintain documentation for AI models, algorithms, and workflows.</li>
+                                <li>Conduct experiments to test and compare the effectiveness of different AI approaches.</li>
+                                <li>Troubleshooting and resolving issues related to AI systems.</li>
+                                <li>Present findings and recommendations to stakeholders, including technical and non-technical audiences.</li>
+                                <li>Research and stay updated on the latest AI and machine learning technology advancements.</li>
+                            </ul>
+                            
+                            <h6><b>Required Skills and Qualifications:</b></h6>
+                            <ul>
+                                <li>Bachelor’s degree in Computer Science, Data Science, Artificial Intelligence, or a related field.</li>
+                                <li>2+ years of experience as an AI Specialist, Data Scientist, Machine Learning Engineer, or similar role in AI development.</li>
+                                <li>Strong understanding of artificial intelligence, machine learning algorithms, neural networks, and deep learning techniques.</li>
+                                <li>Proficiency in programming languages such as Python, R, or Java.</li>
+                                <li>Strong knowledge of AI frameworks and libraries (TensorFlow, PyTorch, Peras).</li>
+                                <li>Knowledge of cloud platforms for AI deployment (AWS, Azure, Google Cloud).</li>
+                                <li>Familiarity with big data technologies and tools (e.g., Hadoop, Spark).</li>
+                                <li>Excellent problem-solving and analytical skills, with the ability to work with complex datasets.</li>
+                                <li>Strong communication and collaboration skills, with the ability to work effectively in cross-functional teams.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ranked Resumes Table -->
+                {% if ranked_cvs %}
+                <div class="results-section">
+                    <h4>Ranked Resumes</h4>
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th scope="col">Rank</th>
+                                <th scope="col">Filename</th>
+                                <th scope="col">Similarity Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for rank, (filename, score) in ranked_cvs %}
+                            <tr>
+                                <th scope="row">{{ rank }}</th>
+                                <td>{{ filename }}</td>
+                                <td>{{ score|round(4) }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
